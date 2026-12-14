@@ -1,0 +1,135 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "AIAssistedLeanOptConstants6a_neuro"
+  description: >-
+    Unconditional Lean 4 formalization of the two foundational solved bounds for
+    Tao's Optimization Constant 6a (Frankl's Union-Closed Sets Conjecture) from
+    Google DeepMind's FormalConjectures/OptimizationConstants/6a.lean: the upper
+    bound C6a <= 1/2 (Frankl 1995) and the first Shannon-entropy lower bound
+    (3 - sqrt(5))/2 <= C6a (Alweiss-Huang-Sellke arXiv:2211.11731, Chase-Lovett
+    arXiv:2211.11689, Sawin arXiv:2211.11504), proved unconditionally via Boppana's
+    binary entropy inequality (arXiv:2301.09664) and bit-by-bit discrete Shannon
+    entropy induction. Tagged _neuro for direct relevance to information-theoretic
+    Shannon entropy and binary feature co-occurrence analysis.
+  authors:
+    - "Krishna Pusuluri <pusuluri.krishna@gmail.com>"
+  license: "Apache-2.0"
+  responsible_maintainers:
+    - "Krishna Pusuluri <pusuluri.krishna@gmail.com>"
+
+classification:
+  arxiv: ["cs.LO", "cs.IT", "math.CO"]
+  msc2020: ["03B35", "05D05", "94A17"]
+
+sources:
+  - title: "Improved Lower Bound for Frankl's Union-Closed Sets Conjecture"
+    authors:
+      - "Ryan Alweiss"
+      - "Brice Huang"
+      - "Mark Sellke"
+    id: "arXiv:2211.11731"
+    type: "article"
+    location: "https://arxiv.org/abs/2211.11731"
+    relationship: "independently-proves"
+    note: "Independently proves the (3 - sqrt(5))/2 <= C6a bound tracked in FormalConjectures/OptimizationConstants/6a.lean using an elementary discrete entropy proof."
+    license: "unknown"
+    author_endorsement: "not-contacted"
+  - title: "A Useful Inequality for the Binary Entropy Function"
+    authors:
+      - "Ravi B. Boppana"
+    id: "arXiv:2301.09664"
+    type: "article"
+    location: "https://arxiv.org/abs/2301.09664"
+    relationship: "adapts"
+    note: "Adapts Boppana's differential-calculus proof of the binary entropy inequality (Phi/2)*(x*h(y) + y*h(x)) <= h(x*y) cleanly into Lean 4."
+    license: "unknown"
+    author_endorsement: "not-contacted"
+  - title: "Approximate union closed conjecture"
+    authors:
+      - "Zachary Chase"
+      - "Shachar Lovett"
+    id: "arXiv:2211.11689"
+    type: "article"
+    location: "https://arxiv.org/abs/2211.11689"
+    relationship: "background"
+    note: "Concurrent proof of the (3 - sqrt(5))/2 bound cited in FormalConjectures/OptimizationConstants/6a.lean."
+    license: "unknown"
+    author_endorsement: "not-contacted"
+  - title: "An improved lower bound for the union-closed set conjecture"
+    authors:
+      - "Will Sawin"
+    id: "arXiv:2211.11504"
+    type: "article"
+    location: "https://arxiv.org/abs/2211.11504"
+    relationship: "background"
+    note: "Concurrent proof of the (3 - sqrt(5))/2 bound cited in FormalConjectures/OptimizationConstants/6a.lean."
+    license: "unknown"
+    author_endorsement: "not-contacted"
+
+status:
+  scope: >-
+    Unconditionally proves Constant6a.c6a_upper_bound (C6a <= 1/2) and
+    Constant6a.c6a_lower_bound_first ((3 - sqrt 5)/2 <= C6a) in Lean 4 using only
+    the three standard axioms (propext, Classical.choice, Quot.sound). Challenge.lean
+    imports OptConstants6a/Defs.lean (26 lines, zero sorry) for the exact Constant6a.C6a
+    definition. Does not prove the later sharper numerical bounds 0.38234 or 0.38271,
+    nor open conjectures (C6a = 1/2, C6a < 1/2, 0.38272 < C6a) in 6a.lean.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Classical.choice", "Quot.sound"]
+  main_results:
+    - declaration: "Constant6a.c6a_upper_bound"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "comparator.json"
+    - declaration: "Constant6a.c6a_lower_bound_first"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "comparator.json"
+
+automation:
+  methods:
+    - method: "agent"
+      models: ["Gemini 4 Neon Medium"]
+      framework: "Google Antigravity Orchestrator"
+      tool_setup: "Lean 4, Mathlib4, Lake build/tool-loop feedback; Python used solely as an untrusted finite-grid sanity check of Boppana's inequality prior to Lean formalization."
+      cost:
+        wall_time: "several hours across agentic proof sessions"
+        spend_usd: "subscription-based usage"
+        hardware: "API-hosted model; Lean builds on a local Dell Precision 7820 Tower (Intel Xeon Bronze 3104, 6 cores @ 1.70 GHz, 32 GB RAM, NVIDIA Quadro P1000 unused, Ubuntu 26.04.1 LTS)"
+      prompting_notes: "Human specified the target declarations from FormalConjectures/OptimizationConstants/6a.lean and Palomar verification gates; AI drafted the Lean 4 calculus/entropy proofs and paper draft."
+  spend_usd: "subscription-based usage"
+  notes: "All theorem proofs are verified exclusively by the Lean 4 kernel and checked across Lean, nanoda, and con-ron via Palomar Comparator."
+
+fidelity:
+  divergences: "none known"
+
+review:
+  status: "self-assessed"
+  reviewers: []
+  notes: >-
+    The human author is a neuroimaging/computational researcher rather than a
+    specialist in extremal combinatorics or convex analysis and followed a
+    black-box kernel-verification workflow: inspecting Challenge.lean /
+    OptConstants6a/Defs.lean statements, AxiomAudit.lean, and automated
+    build/comparator gates across Lean, nanoda, and con-ron.
+
+alignment:
+  namespace: "Constant6a"
+  statements:
+    - source: "Tao's Optimization Constant 6a Upper Bound (FormalConjectures/OptimizationConstants/6a.lean)"
+      lean: "Constant6a.c6a_upper_bound"
+      module: "Challenge"
+      status: "proved"
+      note: "Exact match between Challenge.lean and Solution.lean verified by Palomar Comparator across Lean, nanoda, and con-ron."
+    - source: "Tao's Optimization Constant 6a First Lower Bound (FormalConjectures/OptimizationConstants/6a.lean)"
+      lean: "Constant6a.c6a_lower_bound_first"
+      module: "Challenge"
+      status: "proved"
+      note: "Exact match between Challenge.lean and Solution.lean verified by Palomar Comparator across Lean, nanoda, and con-ron."
+
+acknowledgements: "Lean, Mathlib4, Ryan Alweiss, Brice Huang, Mark Sellke, Zachary Chase, Shachar Lovett, Will Sawin, Ravi B. Boppana, Google DeepMind formal-conjectures, and the Palomar Registry maintainers."

@@ -1,0 +1,23 @@
+name = "OptConstants6aLean"
+version = "0.1.0"
+defaultTargets = ["OptConstants6aProof"]
+
+[[require]]
+name = "mathlib"
+git = "https://github.com/leanprover-community/mathlib4.git"
+
+[[lean_lib]]
+name = "OptConstants6aProof"
+roots = ["OptConstants6aProof"]
+
+[[lean_lib]]
+name = "OptConstants6a"
+roots = ["OptConstants6a"]
+
+[[lean_lib]]
+name = "Challenge"
+roots = ["Challenge"]
+
+[[lean_lib]]
+name = "Solution"
+roots = ["Solution"]

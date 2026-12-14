@@ -1,0 +1,57 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{hyperref}
+
+\title{An AI-Assisted Lean 4 Formalization of Tao's Optimization Constant 6a Bounds}
+\author{Krishna Pusuluri \\ \small (with AI-assisted Lean formalization and exposition via Google Antigravity Orchestrator)}
+\date{December 14, 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We present complete, machine-checked Lean~4 formal proofs of the two foundational bounds for Tao's Optimization Constant~6a (Frankl's union-closed sets conjecture) tracked in Google DeepMind's \texttt{formal-conjectures} (\texttt{OptimizationConstants/6a.lean}): the classical upper bound $C_{6a} \le 1/2$ and the entropy lower bound $(3-\sqrt{5})/2 \le C_{6a}$ established independently by Alweiss--Huang--Sellke, Chase--Lovett, and Sawin (2022). Our Lean formalization adapts Boppana's differential-calculus proof of the binary entropy inequality (\texttt{arXiv:2301.09664}) together with a discrete Shannon-entropy and conditional-entropy coordinate induction. Both target theorems compile inside Lean~4 (\texttt{leanprover/lean4:v4.37.0-rc2}, Mathlib4) using only the three standard axioms (\texttt{propext}, \texttt{Classical.choice}, \texttt{Quot.sound}), and pass Palomar Comparator verification across Lean's default kernel, \texttt{nanoda}, and \texttt{con-ron} (28,140 declarations accepted). In keeping with our black-box verification workflow, the human author is a neuroimaging researcher rather than a combinatorics specialist and relied on kernel verification of the benchmark statements while AI tools drafted the formal proof modules and exposition.
+\end{abstract}
+
+\section{Statements of the Formalized Theorems}
+For finite families $\mathcal{A} \subseteq \mathcal{P}_{\mathrm{fin}}(\mathbb{N})$ with $\mathcal{A} \ne \{\emptyset\}$ that are closed under pairwise unions, Constant~$C_{6a}$ is defined in \texttt{OptConstants6a/Defs.lean} and \texttt{Challenge.lean} as
+\[
+  C_{6a} := \sup \Bigl\{ c \in \mathbb{R} \;\Big|\; \forall \mathcal{A} \ne \{\emptyset\} \text{ union-closed},\; \exists i \in \mathbb{N},\; c|\mathcal{A}| \le |\{X \in \mathcal{A} : i \in X\}| \Bigr\}.
+\]
+We unconditionally prove in \texttt{Solution.lean}:
+\begin{quote}
+\textbf{Upper Bound (\texttt{Constant6a.c6a\_upper\_bound}).} $C_{6a} \le \frac{1}{2}$.
+
+\textbf{First Lower Bound (\texttt{Constant6a.c6a\_lower\_bound\_first}).} $\frac{3 - \sqrt{5}}{2} \le C_{6a}$.
+\end{quote}
+The discrete Shannon-entropy and feature co-occurrence techniques formalized here directly parallel entropy bounds in neural population coding and multi-feature dependence analysis (\texttt{\_neuro}).
+
+\section{Proof Architecture}
+The Lean~4 formalization comprises 1,716 lines across modular files:
+\begin{enumerate}
+  \item \textbf{Boppana's Binary Entropy Inequality (\texttt{EntropyInequality.lean}):}
+  With $h(x) = -x\log x - (1-x)\log(1-x)$ and $\Phi = (\sqrt{5}+1)/2$, we prove concavity of $F(u) = u - (e^u-1)\log(1-e^{-u})$ on $(0,\infty)$ via $F''(u) \le 0$. Reducing $F(2u) - \Phi F(u) \ge 0$ to $s(x) = -2\log(1-x^2) + \Phi x\log(1-x)$ and using strict convexity of the cubic numerator $p(x)$ in $s''(x) = p(x)/(1-x^2)^2$ yields $\Phi x\,h(x) \le h(x^2)$ on $(0,1)$, and hence for all $x,y \in [0,1]$,
+  \[
+    \frac{\Phi}{2}\bigl(x\,h(y) + y\,h(x)\bigr) \le h(xy).
+  \]
+  \item \textbf{Discrete Shannon Entropy and Induction (\texttt{UnionClosed.lean}):}
+  Using Mathlib's \texttt{Real.concaveOn\_negMulLog}, we prove $H(w) \le \log |S|$ for arbitrary probability distributions on $S$, deduce $H(A \cup B) \le \log |A|$ when $A = B$ is union-closed, establish the one-coordinate splitting lower bound via 3-term concave Jensen's inequality, and induct over a coordinate list $L$ satisfying set separation to show
+  \[
+    \frac{\Phi}{2} \sum_{v \in L} \bigl( p_A(v) H_B(v \mid \text{prefix}) + p_B(v) H_A(v \mid \text{prefix}) \bigr) \le H(A \cup B),
+  \]
+  where $p_A(v) = \mathbb{P}_{X \sim A}[v \notin X]$. Assuming every $v$ has $p_A(v) > \phi = \Phi^{-1}$ when $|A| \ge 2$ yields $\log |A| < \log |A|$, proving existence of an element in at least a $1 - \phi = (3-\sqrt{5})/2$ fraction of sets. Evaluating on $\{\emptyset, \{0\}\}$ yields $C_{6a} \le 1/2$.
+\end{enumerate}
+
+\section{Verification and AI-Assisted Methodology}
+All formal proofs were developed using \textbf{Google Antigravity Orchestrator} with \textbf{Gemini 4 Neon Medium} (subscription-based usage; builds executed locally on a Dell Precision 7820 Tower workstation). Python was used strictly as an untrusted finite-grid sanity check of Boppana's inequality prior to proof construction. The repository passes \texttt{./scripts/verify\_lean.sh} (confirming zero \texttt{sorry}, zero custom axioms, and dependency strictly on \texttt{[propext, Classical.choice, Quot.sound]}) and \texttt{./scripts/verify-comparator.sh} (confirming exact signature match and kernel acceptance across Lean, \texttt{nanoda}, and \texttt{con-ron} for 28,140 declarations).
+
+\begin{thebibliography}{9}
+\bibitem{ahs2022} R.~Alweiss, B.~Huang, and M.~Sellke, \emph{Improved Lower Bound for Frankl's Union-Closed Sets Conjecture}, \texttt{arXiv:2211.11731}, 2022.
+\bibitem{boppana2023} R.~B.~Boppana, \emph{A Useful Inequality for the Binary Entropy Function}, \texttt{arXiv:2301.09664}, 2023.
+\bibitem{cl2022} Z.~Chase and S.~Lovett, \emph{Approximate union closed conjecture}, \texttt{arXiv:2211.11689}, 2022.
+\bibitem{sawin2022} W.~Sawin, \emph{An improved lower bound for the union-closed set conjecture}, \texttt{arXiv:2211.11504}, 2022.
+\bibitem{fc} Google DeepMind, \emph{formal-conjectures} (\texttt{OptimizationConstants/6a.lean}), \url{https://github.com/google-deepmind/formal-conjectures}.
+\end{thebibliography}
+
+\end{document}

@@ -13,7 +13,7 @@ It is packaged for independent verification and Palomar Registry submission (`Ch
 
 ## Target Theorem Statements
 
-In [`Challenge.lean`](./Challenge.lean) (importing [`OptConstants6a/Defs.lean`](./OptConstants6a/Defs.lean)) and proved in [`Solution.lean`](./Solution.lean) (via [`OptConstants6a/UnionClosed.lean`](./OptConstants6a/UnionClosed.lean)):
+In [`Challenge.lean`](./Challenge.lean) (self-contained, importing only Mathlib, with inlined `Constant6a.C6a` matching [`OptConstants6a/Defs.lean`](./OptConstants6a/Defs.lean)) and proved in [`Solution.lean`](./Solution.lean) (via [`OptConstants6a/UnionClosed.lean`](./OptConstants6a/UnionClosed.lean)):
 
 ```lean
 noncomputable def C6a : ℝ :=
@@ -25,7 +25,7 @@ theorem c6a_upper_bound : C6a ≤ 1 / 2
 theorem c6a_lower_bound_first : (3 - Real.sqrt 5) / 2 ≤ C6a
 ```
 
-`Challenge.lean` imports [`OptConstants6a/Defs.lean`](./OptConstants6a/Defs.lean) (`26` lines, zero `sorry`) so `Challenge` and `Solution` share the exact kernel definition `Constant6a.C6a`.
+`Challenge.lean` (`40` lines, zero `sorry` in definitions) is self-contained over Mathlib so Palomar can compile it in isolation, while [`OptConstants6a/Defs.lean`](./OptConstants6a/Defs.lean) (`26` lines) provides the matching `Constant6a.C6a` definition used by `Solution.lean`.
 
 ---
 
@@ -80,7 +80,7 @@ Verified locally to accept `Solution` with `"Your solution is okay!"` across Lea
 
 | Path | Lines | Role |
 |---|---:|---|
-| [`Challenge.lean`](./Challenge.lean) | 29 | Minimal theorem statement surface for Palomar Comparator |
+| [`Challenge.lean`](./Challenge.lean) | 40 | Self-contained theorem statement surface for Palomar Comparator |
 | [`Solution.lean`](./Solution.lean) | 28 | Unconditional proofs matching `Challenge.lean` |
 | [`OptConstants6aProof.lean`](./OptConstants6aProof.lean) | 14 | Root module re-exporting all proof modules |
 | [`OptConstants6a/Defs.lean`](./OptConstants6a/Defs.lean) | 26 | Exact `Constant6a.C6a` definition |

@@ -82,9 +82,10 @@ status:
     Unconditionally proves Constant6a.c6a_upper_bound (C6a <= 1/2) and
     Constant6a.c6a_lower_bound_first ((3 - sqrt 5)/2 <= C6a) in Lean 4 using only
     the three standard axioms (propext, Classical.choice, Quot.sound). Challenge.lean
-    imports OptConstants6a/Defs.lean (26 lines, zero sorry) for the exact Constant6a.C6a
-    definition. Does not prove the later sharper numerical bounds 0.38234 or 0.38271,
-    nor open conjectures (C6a = 1/2, C6a < 1/2, 0.38272 < C6a) in 6a.lean.
+    is self-contained (importing only Mathlib) and inlines Constant6a.C6a matching
+    OptConstants6a/Defs.lean (26 lines, zero sorry). Does not prove the later sharper
+    numerical bounds 0.38234 or 0.38271, nor open conjectures (C6a = 1/2, C6a < 1/2,
+    0.38272 < C6a) in 6a.lean.
   sorry_count: 0
   sorry_in_definitions: 0
   axioms: ["propext", "Classical.choice", "Quot.sound"]

@@ -11,8 +11,7 @@ project:
     (3 - sqrt(5))/2 <= C6a (Alweiss-Huang-Sellke arXiv:2211.11731, Chase-Lovett
     arXiv:2211.11689, Sawin arXiv:2211.11504), proved unconditionally via Boppana's
     binary entropy inequality (arXiv:2301.09664) and bit-by-bit discrete Shannon
-    entropy induction. Tagged _neuro for direct relevance to information-theoretic
-    Shannon entropy and binary feature co-occurrence analysis.
+    entropy induction.
   authors:
     - "Krishna Pusuluri <pusuluri.krishna@gmail.com>"
   license: "Apache-2.0"
@@ -24,6 +23,16 @@ classification:
   msc2020: ["03B35", "05D05", "94A17"]
 
 sources:
+  - title: "Extremal set systems"
+    authors:
+      - "Peter Frankl"
+    id: "Handbook of Combinatorics (1995)"
+    type: "article"
+    location: "Handbook of Combinatorics (1995)"
+    relationship: "independently-proves"
+    note: "Classic upper bound C6a <= 1/2 tracked as [F1995] in FormalConjectures/OptimizationConstants/6a.lean; proved here directly via the symmetric power-set witness."
+    license: "unknown"
+    author_endorsement: "not-contacted"
   - title: "Improved Lower Bound for Frankl's Union-Closed Sets Conjecture"
     authors:
       - "Ryan Alweiss"
@@ -98,11 +107,16 @@ automation:
       framework: "Google Antigravity Orchestrator"
       tool_setup: "Lean 4, Mathlib4, Lake build/tool-loop feedback; Python used solely as an untrusted finite-grid sanity check of Boppana's inequality prior to Lean formalization."
       cost:
-        wall_time: "several hours across agentic proof sessions"
+        wall_time: "a couple of hours"
         spend_usd: "subscription-based usage"
         hardware: "API-hosted model; Lean builds on a local Dell Precision 7820 Tower (Intel Xeon Bronze 3104, 6 cores @ 1.70 GHz, 32 GB RAM, NVIDIA Quadro P1000 unused, Ubuntu 26.04.1 LTS)"
       prompting_notes: "Human specified the target declarations from FormalConjectures/OptimizationConstants/6a.lean and Palomar verification gates; AI drafted the Lean 4 calculus/entropy proofs and paper draft."
-  spend_usd: "subscription-based usage"
+    - method: "copilot"
+      framework: "GitHub Copilot Fusion (free tier)"
+      cost:
+        spend_usd: 0
+      prompting_notes: "Used for independent pre-submission review of repository structure, statement fidelity, and Palomar metadata."
+  spend_usd: "Antigravity subscription-based usage; GitHub Copilot Fusion used on the free tier ($0)"
   notes: "All theorem proofs are verified exclusively by the Lean 4 kernel and checked across Lean, nanoda, and con-ron via Palomar Comparator."
 
 fidelity:
@@ -116,7 +130,9 @@ review:
     specialist in extremal combinatorics or convex analysis and followed a
     black-box kernel-verification workflow: inspecting Challenge.lean /
     OptConstants6a/Defs.lean statements, AxiomAudit.lean, and automated
-    build/comparator gates across Lean, nanoda, and con-ron.
+    build/comparator gates across Lean, nanoda, and con-ron. GitHub Copilot
+    Fusion (free tier) was also used for a minor independent pre-submission
+    verification pass on repository structure and metadata.
 
 alignment:
   namespace: "Constant6a"

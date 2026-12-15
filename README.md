@@ -1,11 +1,11 @@
 # AI-Assisted Lean 4 Proof of Tao's Optimization Constant 6a (`c6a_upper_bound` & `c6a_lower_bound_first`)
 
-This repository provides **machine-checked Lean 4 formal proofs** (using only the three standard Lean axioms) of both foundational bounds for **Tao's Optimization Constant 6a / Frankl's Union-Closed Sets Conjecture**, matching Google DeepMind's [`FormalConjectures/OptimizationConstants/6a.lean`](https://github.com/google-deepmind/formal-conjectures/blob/main/FormalConjectures/OptimizationConstants/6a.lean):
+This repository provides **machine-checked Lean 4 formal proofs** (using only the three standard Lean axioms) of two solved bounds for **Tao's Optimization Constant 6a / Frankl's Union-Closed Sets Conjecture**, matching Google DeepMind's [`FormalConjectures/OptimizationConstants/6a.lean`](https://github.com/google-deepmind/formal-conjectures/blob/main/FormalConjectures/OptimizationConstants/6a.lean):
 
-- **Upper Bound (`c6a_upper_bound`, Frankl 1995):** $C_{6a} \le \frac{1}{2}$
-- **Entropy Lower Bound (`c6a_lower_bound_first`, Alweiss–Huang–Sellke / Chase–Lovett / Sawin 2022):** $\frac{3 - \sqrt{5}}{2} \le C_{6a}$
+- **Upper Bound (`c6a_upper_bound`, Frankl 1995):** $C_{6a} \le \frac{1}{2}$ (proved directly from the two-set union-closed witness $\{\emptyset, \{0\}\}$)
+- **Entropy Lower Bound (`c6a_lower_bound_first`, Alweiss–Huang–Sellke / Chase–Lovett / Sawin 2022):** $\frac{3 - \sqrt{5}}{2} \le C_{6a}$ (named `c6a_lower_bound_first` in the `6a.lean` benchmark as the first lower bound listed there, following Gilmer's earlier $0.01$ entropy bound; proved here via Boppana's binary entropy inequality and coordinate-wise Shannon entropy induction)
 
-The repository carries the `_neuro` suffix because its discrete Shannon entropy decomposition, Jensen concavity splitting, and Boppana binary entropy inequality directly underpin information-theoretic bounds relevant to neural population coding and feature co-occurrence statistics.
+The `_neuro` suffix is solely an internal repository naming tag used to group Shannon-entropy topics in our queue; the mathematical content of this repository is purely extremal combinatorics and discrete binary entropy.
 
 It is packaged for independent verification and Palomar Registry submission (`Challenge.lean`, `Solution.lean`, `comparator.json`, `formalization.yaml`, axiom audit, and single-command checks).
 
@@ -25,7 +25,7 @@ theorem c6a_upper_bound : C6a ≤ 1 / 2
 theorem c6a_lower_bound_first : (3 - Real.sqrt 5) / 2 ≤ C6a
 ```
 
-`Challenge.lean` (`40` lines, zero `sorry` in definitions) is self-contained over Mathlib so Palomar can compile it in isolation, while [`OptConstants6a/Defs.lean`](./OptConstants6a/Defs.lean) (`26` lines) provides the matching `Constant6a.C6a` definition used by `Solution.lean`.
+`Challenge.lean` (`43` lines, zero `sorry` in definitions) is self-contained over Mathlib so Palomar can compile it in isolation, while [`OptConstants6a/Defs.lean`](./OptConstants6a/Defs.lean) (`26` lines) provides the matching `Constant6a.C6a` definition used by `Solution.lean`.
 
 ---
 
@@ -80,7 +80,7 @@ Verified locally to accept `Solution` with `"Your solution is okay!"` across Lea
 
 | Path | Lines | Role |
 |---|---:|---|
-| [`Challenge.lean`](./Challenge.lean) | 40 | Self-contained theorem statement surface for Palomar Comparator |
+| [`Challenge.lean`](./Challenge.lean) | 43 | Self-contained theorem statement surface for Palomar Comparator |
 | [`Solution.lean`](./Solution.lean) | 28 | Unconditional proofs matching `Challenge.lean` |
 | [`OptConstants6aProof.lean`](./OptConstants6aProof.lean) | 14 | Root module re-exporting all proof modules |
 | [`OptConstants6a/Defs.lean`](./OptConstants6a/Defs.lean) | 26 | Exact `Constant6a.C6a` definition |

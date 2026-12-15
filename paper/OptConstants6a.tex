@@ -5,13 +5,13 @@
 
 \title{An AI-Assisted Lean 4 Formalization of Tao's Optimization Constant 6a Bounds}
 \author{Krishna Pusuluri \\ \small (with AI-assisted Lean formalization and exposition via Google Antigravity Orchestrator)}
-\date{December 14, 2026}
+\date{December 15, 2026}
 
 \begin{document}
 \maketitle
 
 \begin{abstract}
-We present complete, machine-checked Lean~4 formal proofs of the two foundational bounds for Tao's Optimization Constant~6a (Frankl's union-closed sets conjecture) tracked in Google DeepMind's \texttt{formal-conjectures} (\texttt{OptimizationConstants/6a.lean}): the classical upper bound $C_{6a} \le 1/2$ and the entropy lower bound $(3-\sqrt{5})/2 \le C_{6a}$ established independently by Alweiss--Huang--Sellke, Chase--Lovett, and Sawin (2022). Our Lean formalization adapts Boppana's differential-calculus proof of the binary entropy inequality (\texttt{arXiv:2301.09664}) together with a discrete Shannon-entropy and conditional-entropy coordinate induction. Both target theorems compile inside Lean~4 (\texttt{leanprover/lean4:v4.37.0-rc2}, Mathlib4) using only the three standard axioms (\texttt{propext}, \texttt{Classical.choice}, \texttt{Quot.sound}), and pass Palomar Comparator verification across Lean's default kernel, \texttt{nanoda}, and \texttt{con-ron} (28,140 declarations accepted). In keeping with our black-box verification workflow, the human author is a neuroimaging researcher rather than a combinatorics specialist and relied on kernel verification of the benchmark statements while AI tools drafted the formal proof modules and exposition.
+We present complete, machine-checked Lean~4 formal proofs of two solved bounds for Tao's Optimization Constant~6a (Frankl's union-closed sets conjecture) tracked in Google DeepMind's \texttt{formal-conjectures} (\texttt{OptimizationConstants/6a.lean}): the classical upper bound $C_{6a} \le 1/2$ (proved directly via the two-set union-closed witness $\{\emptyset, \{0\}\}$) and the $(3-\sqrt{5})/2 \le C_{6a}$ entropy lower bound established independently by Alweiss--Huang--Sellke, Chase--Lovett, and Sawin (2022) (named \texttt{c6a\_lower\_bound\_first} as the first lower bound listed in \texttt{6a.lean}, following Gilmer's earlier $0.01$ entropy bound). For the lower bound, our Lean formalization adapts Boppana's differential-calculus proof of the binary entropy inequality (\texttt{arXiv:2301.09664}) together with a discrete Shannon-entropy and conditional-entropy coordinate induction. Both target theorems compile inside Lean~4 (\texttt{leanprover/lean4:v4.37.0-rc2}, Mathlib4) using only the three standard axioms (\texttt{propext}, \texttt{Classical.choice}, \texttt{Quot.sound}), and pass Palomar Comparator verification across Lean's default kernel, \texttt{nanoda}, and \texttt{con-ron} (28,140 declarations accepted). In keeping with our black-box verification workflow, the human author is a neuroimaging researcher rather than a combinatorics specialist and relied on kernel verification of the benchmark statements while AI tools drafted the formal proof modules and exposition.
 \end{abstract}
 
 \section{Statements of the Formalized Theorems}
@@ -23,9 +23,9 @@ We unconditionally prove in \texttt{Solution.lean}:
 \begin{quote}
 \textbf{Upper Bound (\texttt{Constant6a.c6a\_upper\_bound}).} $C_{6a} \le \frac{1}{2}$.
 
-\textbf{First Lower Bound (\texttt{Constant6a.c6a\_lower\_bound\_first}).} $\frac{3 - \sqrt{5}}{2} \le C_{6a}$.
+\textbf{Lower Bound (\texttt{Constant6a.c6a\_lower\_bound\_first}).} $\frac{3 - \sqrt{5}}{2} \le C_{6a}$ (the first lower bound listed in \texttt{6a.lean}, following Gilmer's earlier $0.01$ entropy bound).
 \end{quote}
-The discrete Shannon-entropy and feature co-occurrence techniques formalized here directly parallel entropy bounds in neural population coding and multi-feature dependence analysis (\texttt{\_neuro}).
+The \texttt{\_neuro} repository suffix is an internal queue label for Shannon-entropy topics; the formalization itself lies entirely in extremal combinatorics and discrete binary entropy.
 
 \section{Proof Architecture}
 The Lean~4 formalization comprises 1,716 lines across modular files:

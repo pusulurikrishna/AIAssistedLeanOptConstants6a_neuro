@@ -20,8 +20,11 @@ of the sets. -/
 theorem c6a_upper_bound : C6a ≤ 1 / 2 :=
   c6a_upper_bound_proof
 
-/-- The first entropy lower bound `(3 - √5) / 2 ≤ C6a`, proved independently
-by Alweiss–Huang–Sellke, Chase–Lovett, and Sawin (2022). -/
+/-- The `(3 - √5) / 2` entropy lower bound `(3 - Real.sqrt 5) / 2 ≤ C6a`, proved
+independently by Alweiss–Huang–Sellke, Chase–Lovett, and Sawin (2022). Named
+`c6a_lower_bound_first` as the first lower bound listed in
+`FormalConjectures/OptimizationConstants/6a.lean` (following Gilmer's earlier `0.01`
+entropy bound). -/
 theorem c6a_lower_bound_first : (3 - Real.sqrt 5) / 2 ≤ C6a :=
   c6a_lower_bound_first_proof
 

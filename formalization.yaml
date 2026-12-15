@@ -4,14 +4,15 @@ version: "v0.4"
 project:
   name: "AIAssistedLeanOptConstants6a_neuro"
   description: >-
-    Unconditional Lean 4 formalization of the two foundational solved bounds for
-    Tao's Optimization Constant 6a (Frankl's Union-Closed Sets Conjecture) from
+    Unconditional Lean 4 formalization of the two solved bounds for Tao's
+    Optimization Constant 6a (Frankl's Union-Closed Sets Conjecture) tracked in
     Google DeepMind's FormalConjectures/OptimizationConstants/6a.lean: the upper
-    bound C6a <= 1/2 (Frankl 1995) and the first Shannon-entropy lower bound
-    (3 - sqrt(5))/2 <= C6a (Alweiss-Huang-Sellke arXiv:2211.11731, Chase-Lovett
-    arXiv:2211.11689, Sawin arXiv:2211.11504), proved unconditionally via Boppana's
-    binary entropy inequality (arXiv:2301.09664) and bit-by-bit discrete Shannon
-    entropy induction.
+    bound C6a <= 1/2 (Frankl 1995), proved via the direct two-set witness {∅, {0}},
+    and the (3 - sqrt(5))/2 <= C6a lower bound (Alweiss-Huang-Sellke arXiv:2211.11731,
+    Chase-Lovett arXiv:2211.11689, Sawin arXiv:2211.11504; named c6a_lower_bound_first
+    as the first lower bound listed in 6a.lean, following Gilmer's earlier 0.01
+    entropy bound), proved unconditionally via Boppana's binary entropy inequality
+    (arXiv:2301.09664) and bit-by-bit discrete Shannon entropy induction.
   authors:
     - "Krishna Pusuluri <pusuluri.krishna@gmail.com>"
   license: "Apache-2.0"
@@ -134,6 +135,11 @@ review:
     build/comparator gates across Lean, nanoda, and con-ron. GitHub Copilot
     Fusion (free tier) was also used for a minor independent pre-submission
     verification pass on repository structure and metadata.
+
+related_formalizations:
+  - id: "https://github.com/google-deepmind/formal-conjectures"
+    relationship: "builds-on"
+    note: "Challenge.lean matches the Constant6a.C6a definition, Constant6a.c6a_upper_bound statement, and Constant6a.c6a_lower_bound_first statement (first lower bound listed in FormalConjectures/OptimizationConstants/6a.lean, after Gilmer's earlier 0.01 bound)."
 
 alignment:
   namespace: "Constant6a"
